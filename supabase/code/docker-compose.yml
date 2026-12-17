@@ -279,6 +279,12 @@ services:
     # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
     image: supabase/realtime:v2.76.5
     restart: unless-stopped
+    # Easypanel tidak memakai container_name; alias ini membuat rute Kong
+    # http://realtime-dev.supabase-realtime:4000 dapat di-resolve (tenant "realtime-dev").
+    networks:
+      default:
+        aliases:
+          - realtime-dev.supabase-realtime
     depends_on:
       db:
         # Disable this if you are using an external Postgres database
